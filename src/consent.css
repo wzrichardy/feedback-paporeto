@@ -1,0 +1,1 @@
+.consent{display:flex!important;align-items:flex-start;gap:10px;font-weight:500!important;color:#75568f!important;font-size:12px!important;line-height:1.55;margin:15px 0!important}.consent input[type=checkbox]{width:17px;height:17px;accent-color:#A55EEA;flex-shrink:0;margin:1px 0 0}.consent:focus-within{outline:2px solid #C68BFF;outline-offset:3px;border-radius:4px}
