@@ -73,7 +73,10 @@ export default async function handler(req, res) {
       const records = [];
       do {
         const page = await list({ prefix: 'papo-reto/feedback/', cursor, limit: 1000, token: process.env.BLOB_READ_WRITE_TOKEN });
-        for (const blob of page.blobs) records.push(await readBlob(blob.url));
+        for (let index = 0; index < page.blobs.length; index += 20) {
+          const batch = page.blobs.slice(index, index + 20);
+          records.push(...await Promise.all(batch.map(blob => readBlob(blob.url))));
+        }
         cursor = page.hasMore ? page.cursor : undefined;
       } while (cursor);
       records.sort((a, b) => b.created_at.localeCompare(a.created_at));
