@@ -1,4 +1,4 @@
-import { json, cookieOptions, signSession, sameOrigin } from '../_lib.mjs';
+import { json, cookieOptions, signSession, sameOrigin } from '../../server/auth.mjs';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return json(res, 405, { error: 'Método não permitido.' });
