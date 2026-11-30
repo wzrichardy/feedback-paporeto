@@ -1,27 +1,37 @@
 # Papo Reto — Feedback
 
-Formulário público para avaliação do projeto escolar **Papo Reto** e dashboard restrito à equipe.
+Aplicação de coleta de feedback para o projeto escolar **Papo Reto**: questionário público, respostas abertas e dashboard privado.
 
-## Stack
-React + TypeScript + Vite, Supabase Auth/Postgres com Row Level Security, Recharts e SheetJS.
-
-## Fluxo
-1. Avaliação geral: Ótimo / Bom / Ruim / Péssimo.
+## Questionário
+1. Avaliação geral: **Ótimo / Bom / Ruim / Péssimo**.
 2. Opinião sobre alunos produzirem vídeos educativos.
-3. Percepção sobre aprendizagem mais dinâmica.
+3. Percepção se o projeto torna a aprendizagem mais dinâmica.
 4. Interesse em assistir aos conteúdos.
 5. Duas perguntas abertas opcionais.
-6. Nome, estudante (sim/não); se estudante, série e turma. Não perguntamos se a pessoa estuda na escola específica.
+6. Nome e sobrenome; **Você é estudante?** Sim/Não. Se Sim, informa série e turma. Não perguntamos se estuda na escola específica.
 
-## Setup
+## Tecnologias
+React, TypeScript, Vite, Supabase Auth/PostgreSQL + RLS, gráficos em barras, SheetJS (Excel), CSV e relatório TXT.
+
+## Setup Supabase
 1. Crie um projeto Supabase.
-2. Execute `supabase/migrations/20261130000000_feedback_schema.sql` no SQL Editor.
-3. Crie um usuário administrador em Supabase Auth. Copie seu UUID e substitua no `supabase/admin-bootstrap.sql`, depois execute o SQL para adicioná-lo à allowlist.
-4. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_ADMIN_USERNAME` (alias exibido no login) e `VITE_ADMIN_EMAIL` (email Auth mapeado ao alias) nas variáveis locais e Vercel. Nunca use service_role no frontend.
-5. `npm install` e `npm run dev`. Teste com `npm run typecheck` e `npm run build`.
+2. Abra SQL Editor e execute `supabase/migrations/20261130000000_feedback_schema.sql`.
+3. Em Authentication, crie o usuário administrador (email/senha).
+4. Copie o UUID desse usuário; substitua o UUID de exemplo em `supabase/admin-bootstrap.sql` e execute esse script. Isso insere o admin na tabela de acesso permitida.
+5. Configure as variáveis abaixo no ambiente local (arquivo `.env.local`) e na hospedagem (Vercel):
+   - `VITE_SUPABASE_URL`: URL do projeto.
+   - `VITE_SUPABASE_ANON_KEY`: chave anon/public do Supabase. **Nunca** use a service-role key no frontend.
+   - `VITE_ADMIN_USERNAME`: login-alias (nome de usuário que a equipe digitará).
+   - `VITE_ADMIN_EMAIL`: email Auth correspondente ao alias. O email fica interno ao mapeamento do app, mas está no bundle público como variável frontend; não é segredo. A senha nunca deve ser colocada no repositório.
+6. Instale e execute `npm install`, `npm run dev`. Verificação: `npm run typecheck` e `npm run build`.
 
-## Administração
-Acesso da equipe no rodapé. Admin autentica via Supabase Auth e só usuários cadastrados na tabela `admin_users` podem consultar as respostas (RLS). Dashboard com indicadores, filtros por período/série, gráficos, comentários e exportação CSV/Excel/relatório resumido.
+## Painel administrativo
+Link **Acesso da equipe** no rodapé. Login por alias + senha; autenticação de verdade pelo Supabase Auth. RLS só permite leitura de respostas a contas allowlisted em `admin_users`. Painel com cards, gráficos de distribuição, filtros por período/série, busca, respostas abertas, tabela individual e exportações Excel/CSV/relatório resumido.
 
-## Segurança e lançamento
-RLS impede leitura pública e restringe leitura a admins allowlisted. O MVP não implementa rate-limit/CAPTCHA, remoção administrativa no dashboard nem auditoria de alterações. Avalie Edge Function + CAPTCHA/rate limiting antes de exposição pública. O nome identifica participantes; considere removê-lo ou torná-lo opcional se não for necessário. Por envolver estudantes menores, aprovação institucional e revisão do aviso, base legal, consentimento/autorizações, canal de contato e prazo de retenção são pré-requisitos. Os documentos LGPD são modelos de trabalho, não garantia de conformidade jurídica.
+## Segurança / checklist de lançamento
+- RLS: visitante pode inserir, mas não consultar, alterar ou apagar respostas. Admin allowlisted pode consultar.
+- O dashboard não implementa exclusão de registros, auditoria, CAPTCHA/rate limiting ou prevenção avançada de spam. Recomenda-se Edge Function com rate-limit e CAPTCHA antes de divulgar publicamente.
+- O nome é dado identificável. A escola deve decidir se é necessário; alternativa é remover/tornar opcional.
+- A confirmação no formulário é um aviso de participação voluntária, **não substitui** consentimento/autorização formal quando exigidos.
+- Por envolver possíveis menores: validar com escola/orientação a finalidade, base legal, autorizações/consentimentos necessários, responsável pelo tratamento, contato para direitos LGPD, prazo de retenção e procedimento de exclusão/anonimização.
+- `docs/PRIVACY.md` e `docs/TERMS.md` são minutas de trabalho e precisam de revisão/aprovação institucional/jurídica. Não garantem conformidade LGPD.
