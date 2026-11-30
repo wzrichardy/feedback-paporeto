@@ -1,6 +1,6 @@
 import { put, list, get } from '@vercel/blob';
 import { randomUUID } from 'node:crypto';
-import { json, isAdmin, sameOrigin } from './_lib.mjs';
+import { json, isAdmin, sameOrigin } from '../server/auth.mjs';
 
 const choices = {
   overall: ['Ótimo', 'Bom', 'Ruim', 'Péssimo'],
