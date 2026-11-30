@@ -35,3 +35,7 @@ Solicitações de confirmação de tratamento, acesso, correção, informação,
 O painel e a API usam autenticação por senha no servidor, cookie HttpOnly/Secure/SameSite, leitura restrita de Blob privado, validação de campos e cabeçalhos sem cache para dados. Este MVP não possui CAPTCHA, rate limiting distribuído, trilha de auditoria administrativa nem exclusão no painel. A senha e o segredo de sessão devem ser fortes, exclusivos e guardados apenas nas variáveis de ambiente da Vercel, nunca no frontend ou repositório.
 
 **Este documento é uma minuta operacional, não parecer jurídico nem certificação de conformidade LGPD. A escola/controlador deve completar, revisar e aprovar o texto e a operação antes da coleta.**
+## Referências normativas oficiais
+- Lei nº 13.709/2018 (LGPD), especialmente arts. 6º, 7º, 14 e 18: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm
+- Enunciado CD/ANPD nº 1/2023 sobre o tratamento de dados de crianças e adolescentes: https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd
+- Guia da ANPD sobre hipóteses legais e legítimo interesse: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_hipoteses_legais_tratamento_de_dados_pessoais_legitimo_interesse
