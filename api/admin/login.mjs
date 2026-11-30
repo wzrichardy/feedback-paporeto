@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { json, cookieOptions, signSession, sameOrigin } from '../../server/auth.mjs';
 
 export default async function handler(req, res) {
@@ -6,7 +7,9 @@ export default async function handler(req, res) {
   const expected = process.env.ADMIN_PASSWORD;
   if (!expected || expected.length < 12) return json(res, 503, { error: 'A senha administrativa ainda não foi configurada.' });
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
-  if (password.length !== expected.length || !Buffer.from(password).equals(Buffer.from(expected))) {
+  const supplied = Buffer.from(password);
+  const configured = Buffer.from(expected);
+  if (supplied.length !== configured.length || !timingSafeEqual(supplied, configured)) {
     return json(res, 401, { error: 'Senha incorreta.' });
   }
   try {
