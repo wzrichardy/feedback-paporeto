@@ -1,1 +1,25 @@
-import{createClient}from'@supabase/supabase-js';export const url=import.meta.env.VITE_SUPABASE_URL as string|undefined;export const key=import.meta.env.VITE_SUPABASE_ANON_KEY as string|undefined;export const ready=Boolean(url&&key);export const supabase=ready?createClient(url!,key!,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;export const ADMIN_USER=(import.meta.env.VITE_ADMIN_USERNAME||'team').trim();export const ADMIN_EMAIL=(import.meta.env.VITE_ADMIN_EMAIL||'').trim();export type Rating='Ótimo'|'Bom'|'Ruim'|'Péssimo';export type Feedback={id:string;created_at:string;overall:Rating;idea_rating:string;learning_rating:string;watch_interest:string;liked_text:string|null;improvement_text:string|null;full_name:string;is_student:boolean;grade:string|null;class_name:string|null};
+export type Rating = 'Ótimo' | 'Bom' | 'Ruim' | 'Péssimo';
+export type Feedback = {
+  id: string;
+  created_at: string;
+  overall: Rating;
+  idea_rating: string;
+  learning_rating: string;
+  watch_interest: string;
+  liked_text: string | null;
+  improvement_text: string | null;
+  full_name: string;
+  is_student: boolean;
+  grade: string | null;
+  class_name: string | null;
+};
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(path, {
+    ...init,
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || 'Não foi possível concluir a operação.');
+  return body as T;
+}
