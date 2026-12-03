@@ -20,5 +20,10 @@
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
+  },
+  "overrides": {
+    "@vercel/oidc": "4.0.9",
+    "@vercel/cli-config": "0.3.8",
+    "zod": "4.6.7"
   }
 }
