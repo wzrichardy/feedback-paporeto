@@ -1,47 +1,83 @@
 # Papo Reto — Feedback
 
-Aplicação de feedback do projeto escolar Papo Reto. Frontend React/Vite, API serverless da Vercel, Vercel Blob Private Storage e painel administrativo protegido por senha.
+Aplicação web de feedback do projeto escolar Papo Reto, vinculado à E.E. PEI Maria Helena Faria Lima e Cunha.
 
-## Fluxo do formulário
-1. Uma primeira etapa com as quatro perguntas objetivas: avaliação geral (Ótimo/Bom/Ruim/Péssimo) e as três perguntas sobre a proposta.
-2. Uma etapa com duas respostas abertas opcionais.
-3. Identificação: nome e sobrenome; pergunta se é estudante; se Sim, série e turma. Se Não, somente nome e sobrenome.
-4. Confirmação de leitura do aviso e participação voluntária; envio.
+## O que o site faz
 
-## Armazenamento e segurança
-Não usa Supabase nem banco relacional. Cada envio é armazenado como um arquivo JSON separado em **Vercel Blob Private Storage**. As funções da Vercel usam a credencial privada; visitantes não têm acesso de leitura. O dashboard consulta as respostas somente após autenticação por senha no servidor. A sessão usa cookie HttpOnly, Secure, SameSite=Lax e assinatura HMAC.
+- Apresenta o projeto e permite iniciar uma avaliação.
+- Coleta uma avaliação geral e três respostas objetivas sobre a proposta do Papo Reto.
+- Permite enviar duas respostas abertas opcionais.
+- Solicita nome e sobrenome e pergunta **“Você é estudante?”**, com respostas Sim ou Não.
+- Quando a resposta é Sim, solicita série e turma. Quando é Não, não exibe campos adicionais de vínculo escolar.
+- Exige a confirmação de leitura do aviso de privacidade e de participação voluntária antes do envio.
+- Disponibiliza aviso de privacidade, termos de uso e política de cookies.
 
-## Configuração na Vercel
-1. Abra o projeto **feedback-papo-reto** no painel da Vercel.
-2. Entre em **Storage** e crie um **Blob Store** com acesso **Private**. Conecte-o ao projeto e selecione Production, Preview e Development conforme necessário. A Vercel disponibiliza `BLOB_READ_WRITE_TOKEN` ao projeto.
-3. Em **Settings → Environment Variables**, crie:
-   - `ADMIN_PASSWORD`: senha forte e exclusiva para o acesso da equipe (mínimo recomendado: 16 caracteres).
-   - `ADMIN_SESSION_SECRET`: segredo aleatório de pelo menos 32 caracteres. Exemplo para gerar localmente: `openssl rand -base64 48`. Não reutilize a senha administrativa.
-4. Salve as variáveis e faça um novo deploy para aplicá-las.
-5. O link **Acesso da equipe** aparece no rodapé. O login pede somente a senha.
+## Painel administrativo
 
-**Não** crie variáveis `VITE_*` para segredos: tudo com prefixo `VITE_` é incorporado ao JavaScript público. Não coloque tokens, senhas ou secrets no GitHub.
+O acesso é feito pelo link **Acesso da equipe**, no rodapé da página inicial. Após autenticação por senha, o painel permite:
 
-## Desenvolvimento local
+- Consultar indicadores e respostas individuais.
+- Filtrar respostas por série e período e pesquisar nomes ou comentários.
+- Exportar os registros em CSV e em planilha compatível com Excel.
+- Gerar um relatório resumido em texto.
+- Excluir individualmente uma resposta, com confirmação.
+
+O painel e as APIs administrativas exigem uma sessão autenticada. Não existe uma página administrativa pública separada do fluxo principal da aplicação.
+
+## Tecnologias e armazenamento
+
+- React, TypeScript e Vite na aplicação web.
+- Funções serverless da Vercel para a API.
+- Vercel Blob com acesso privado para armazenar cada resposta como um arquivo JSON.
+- Lucide React para os ícones da interface.
+
+As respostas são gravadas no servidor. A listagem e a exclusão são realizadas por APIs administrativas protegidas; o navegador público não recebe acesso direto de leitura ao armazenamento.
+
+## Segurança configurada
+
+- `BLOB_READ_WRITE_TOKEN`: credencial privada do Vercel Blob, usada somente no servidor.
+- `ADMIN_PASSWORD`: senha de acesso ao painel.
+- `ADMIN_SESSION_SECRET`: segredo usado para assinar a sessão administrativa; deve ter pelo menos 32 caracteres.
+- Cookie de sessão com `HttpOnly`, `Secure`, `SameSite=Lax` e validade de oito horas.
+- Verificação de origem nas operações de envio, login e exclusão.
+- Respostas das APIs com cabeçalho `Cache-Control: no-store`.
+- O login registra tentativas por endereço IP no Blob e aplica bloqueio após cinco senhas incorretas durante a janela de 15 minutos. Como o Blob não oferece atualização transacional para esse contador, requisições simultâneas podem disputar a gravação; esse mecanismo não deve ser tratado como limitador distribuído com garantia contra concorrência.
+
+Os segredos não devem ser incluídos no código do frontend, no repositório ou em variáveis com prefixo `VITE_`.
+
+## Configuração de implantação
+
+No projeto da Vercel:
+
+1. Conecte um Vercel Blob Store com acesso **Private** ao projeto.
+2. Confirme que `BLOB_READ_WRITE_TOKEN` está disponível no ambiente de implantação.
+3. Configure `ADMIN_PASSWORD` com uma senha forte e exclusiva.
+4. Gere e configure `ADMIN_SESSION_SECRET` com pelo menos 32 caracteres aleatórios.
+5. Faça um novo deploy após alterar as variáveis.
+
+Não compartilhe os valores dessas variáveis em mensagens, capturas de tela ou commits.
+
+## Desenvolvimento e validação
+
+Requisitos: Node.js 20 ou compatível e npm.
+
 ```bash
 npm install
 npm run dev
 npm run typecheck
 npm run build
 ```
-Para testar a API localmente, use `vercel dev` após instalar a Vercel CLI e configurar `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD` e `ADMIN_SESSION_SECRET` em um arquivo local não versionado.
 
-## Dashboard
-Indicadores gerais, percentuais de avaliação, distribuição das respostas objetivas, participação por série, respostas abertas, tabela individual, filtros por período/série e busca. Exportação Excel, CSV e relatório resumido MVP.
+As funções serverless e o armazenamento privado dependem do ambiente Vercel e das variáveis de ambiente correspondentes. Para testar a API localmente, use a Vercel CLI com as variáveis configuradas em arquivo local não versionado.
 
-## LGPD e lançamento
-- `docs/PRIVACY.md` e `docs/TERMS.md` são minutas que exigem aprovação da escola/controlador.
-- A escola deve identificar o controlador e canal de direitos, definir hipótese legal, prazo de retenção e autorizações necessárias.
-- O público inclui potencialmente menores de idade: aplicar o melhor interesse e avaliar as exigências do art. 14 da LGPD e orientações da ANPD antes de coletar dados.
-- Nome e sobrenome são dados identificáveis. Confirme se são necessários para o objetivo do projeto.
-- Este MVP ainda não possui CAPTCHA, rate limiting distribuído, trilha de auditoria ou exclusão de registros no painel. Defina um procedimento de retenção e descarte antes da abertura pública.
-- O Blob Store deve ser **Private**, nunca Public, porque as respostas incluem dados pessoais.
-- A senha e o segredo da sessão são secretos server-side; o cookie não expõe credenciais.
+O GitHub Actions executa verificações de sintaxe das funções da API, TypeScript e build a cada push ou pull request para `main`.
 
-## Compartilhamento e identidade visual
-O favicon e o cartão de compartilhamento atuais são uma identidade temporária Papo Reto. Substituir pelo arquivo original da marca quando a imagem do Pinterest for fornecida como arquivo de imagem direto.
+## Privacidade e uso escolar
+
+Os documentos `docs/PRIVACY.md` e `docs/TERMS.md` são textos informativos sujeitos à validação institucional. Antes da coleta real, a escola deve confirmar formalmente o controlador, o canal de contato para direitos dos participantes, a hipótese legal aplicável, o prazo de retenção e as condições de participação de crianças e adolescentes.
+
+O formulário solicita nome e sobrenome, portanto identifica os participantes. A escola deve confirmar que essa identificação é necessária para a finalidade do projeto. A aplicação não deve ser apresentada como certificada ou como garantia de conformidade jurídica.
+
+## Dados armazenados
+
+Cada resposta contém identificador, data de criação, avaliação geral, respostas objetivas, comentários opcionais, nome, indicação de estudante e, somente quando aplicável, série e turma.
