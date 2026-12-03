@@ -1,6 +1,6 @@
 # Aviso de Privacidade — Papo Reto
 
-**Instituição vinculada ao projeto:** E.E. PEI Maria Helena Freire Miconi.
+**Instituição vinculada ao projeto:** E.E. PEI Maria Helena Faria Lima e Cunha.
 
 ## 1. Sobre este aviso
 Este aviso explica, em linguagem simples, como as informações enviadas pelo formulário do projeto escolar Papo Reto são utilizadas. A instituição escolar e os responsáveis pelo projeto devem confirmar formalmente quem atua como controlador dos dados e disponibilizar um canal institucional para solicitações dos titulares.
@@ -21,7 +21,7 @@ As respostas são guardadas em armazenamento privado da infraestrutura Vercel. O
 A escola e a equipe responsável devem definir e informar o prazo de retenção adequado à finalidade escolar. Encerrada a finalidade ou atingido o prazo aprovado, os dados devem ser eliminados ou anonimizados de forma segura.
 
 ## 7. Direitos dos participantes
-Nos termos da LGPD, o titular ou seu responsável pode solicitar informações sobre o tratamento, confirmação, acesso, correção e eliminação quando cabível, observadas as hipóteses legais. As solicitações devem ser encaminhadas à E.E. PEI Maria Helena Freire Miconi, pelo canal institucional indicado pela escola. O contato oficial e a identificação formal do controlador devem ser divulgados pela instituição.
+Nos termos da LGPD, o titular ou seu responsável pode solicitar informações sobre o tratamento, confirmação, acesso, correção e eliminação quando cabível, observadas as hipóteses legais. As solicitações devem ser encaminhadas à E.E. PEI Maria Helena Faria Lima e Cunha, pelo canal institucional indicado pela escola. O contato oficial e a identificação formal do controlador devem ser divulgados pela instituição.
 
 ## 8. Atualizações
 Este aviso pode ser atualizado para refletir mudanças no formulário, no armazenamento ou nas orientações institucionais. A versão vigente ficará disponível nesta página.
