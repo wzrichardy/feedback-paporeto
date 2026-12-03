@@ -10,7 +10,6 @@ const choices = {
 };
 const grades = ['6º ano', '7º ano', '8º ano', '9º ano', '1ª série do Ensino Médio', '2ª série do Ensino Médio', '3ª série do Ensino Médio', 'Outra série'];
 const classes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'Outra'];
-const relations = ['Professor(a) ou funcionário(a)', 'Responsável por estudante', 'Ex-aluno(a)', 'Visitante ou membro da comunidade', 'Outro'];
 
 function validate(body) {
   if (!body || typeof body !== 'object') return 'Dados inválidos.';
@@ -18,7 +17,6 @@ function validate(body) {
   if (typeof body.full_name !== 'string' || body.full_name.trim().length < 2 || body.full_name.trim().length > 120) return 'Informe seu nome e sobrenome.';
   if (typeof body.is_student !== 'boolean') return 'Informe se você é estudante.';
   if (body.is_student && (!grades.includes(body.grade) || !classes.includes(body.class_name))) return 'Selecione sua série e turma.';
-  if (!body.is_student && !relations.includes(body.school_relation)) return 'Informe sua relação com a escola.';
   if (typeof body.liked_text === 'string' && body.liked_text.length > 700) return 'A resposta excede o limite permitido.';
   if (typeof body.improvement_text === 'string' && body.improvement_text.length > 700) return 'A resposta excede o limite permitido.';
   if (body.consent !== true) return 'É necessário confirmar a leitura do aviso de privacidade.';
@@ -53,7 +51,6 @@ export default async function handler(req, res) {
         is_student: req.body.is_student,
         grade: req.body.is_student ? req.body.grade : null,
         class_name: req.body.is_student ? req.body.class_name : null,
-        school_relation: req.body.is_student ? null : req.body.school_relation,
       };
       await put(`papo-reto/feedback/${record.id}.json`, JSON.stringify(record), {
         access: 'private',
