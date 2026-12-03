@@ -17,3 +17,40 @@ body{font-family:'Outfit',sans-serif;color:#351953}
 .card textarea{background:#f4ecff;border:1px solid #e6d3fb;color:#482767}.card textarea::placeholder{color:#a38bb9}.card textarea:focus{background:#fbf8ff}.card label{font-size:14px}.card label textarea{font-weight:400}
 @media(max-width:650px){.heroDecor{width:43px;height:43px}.heroDecor svg{width:19px;height:19px}.decorOne{right:8%;top:17%}.decorTwo{right:5%;top:62%}.decorThree{right:20%;bottom:10%}.heroQuote{margin-top:26px}.questionBlock{grid-template-columns:25px 1fr;gap:9px}.questionNumber{width:25px;height:25px}.ratings{gap:7px}.ratings button{min-height:91px;padding:10px 3px}.lineEmoji,.lineEmoji svg{width:36px;height:36px}.ratings button b{font-size:12px}.questionContent .opts{grid-template-columns:1fr}.questionContent .opts button{font-size:12px}}
 @media(max-width:390px){.ratings{grid-template-columns:repeat(2,minmax(0,1fr))}.ratings button{min-height:85px}}
+
+/* Papo Reto visual refinements */
+.brandLogo{width:52px;height:52px;object-fit:contain;border-radius:13px;background:#fff;box-shadow:0 7px 20px #6b2e9e18}
+.hero{justify-content:flex-start;padding-left:clamp(24px,8vw,130px);padding-right:clamp(24px,7vw,100px);gap:clamp(30px,5vw,80px)}
+.heroInner{max-width:690px;margin:0}
+.hero h1{letter-spacing:-2.6px}
+.mascotsWrap{position:relative;z-index:1;flex:0 1 390px;max-width:38vw;display:flex;flex-direction:column;align-items:center;gap:12px}
+.mascotsWrap img{display:block;width:100%;max-height:440px;object-fit:contain;filter:drop-shadow(0 18px 28px #6b2e9e18)}
+.mascotsWrap span{display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #e6d5fa;border-radius:99px;background:#ffffffc9;color:#8a52bd;font-size:12px}
+.mascotsWrap span svg{width:15px;height:15px}
+.decorFour{right:32%;top:12%;transform:rotate(-7deg)}.decorFive{right:5%;bottom:16%;transform:rotate(8deg)}
+.heroQuote{display:none}
+.singleQuestion{display:grid;grid-template-columns:32px 1fr;gap:13px;padding:12px 0 18px}
+.singleQuestion .questionContent h2{font:700 clamp(21px,3vw,26px)/1.35 'Manrope','DM Sans',sans-serif}
+.questionStack{gap:22px}
+.questionBlock{padding-bottom:22px}
+.surveyCard{max-width:850px}
+.card .step{margin-bottom:26px}
+.dashboard .chartgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+.dashboard .panel{padding:21px;margin:0;min-width:0}
+.dashboard .panel h3{font-size:15px;padding-bottom:12px;border-bottom:1px solid #f1e9f8}
+.dashboard .bars{gap:16px}
+.dashboard .bars>div{grid-template-columns:minmax(120px,1.2fr) minmax(80px,2fr) 68px;gap:12px;font-size:12px}
+.dashboard .barbg{height:11px}
+.dashboard .bars b{font-size:12px}
+.pieLayout{display:grid;grid-template-columns:minmax(130px,190px) 1fr;align-items:center;gap:20px;min-height:190px}
+.pieChart{width:min(100%,185px);aspect-ratio:1;border-radius:50%;position:relative;margin:auto}
+.pieChart:after{content:'';position:absolute;inset:27%;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #f0e7f8}
+.pieLegend{display:flex;flex-direction:column;gap:11px}
+.pieLegend>div{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;color:#806b98;font-size:12px}
+.pieLegend i{width:9px;height:9px;border-radius:50%}
+.pieLegend b{color:#573879;font-size:12px}
+.storageNotice{display:flex;align-items:flex-start;gap:10px;background:#fff8e9;border:1px solid #f1dfb5;border-radius:13px;padding:13px 15px;color:#806331;font-size:13px;line-height:1.5;margin:0 0 16px}
+.storageNotice svg{flex-shrink:0;width:18px}
+.legal h3{font-family:'Manrope','DM Sans',sans-serif}
+@media(max-width:900px){.hero{padding-left:35px;padding-right:35px}.mascotsWrap{max-width:32vw}.dashboard .chartgrid{grid-template-columns:1fr}}
+@media(max-width:650px){.hero{padding:112px 20px 45px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}.heroInner{max-width:100%}.mascotsWrap{max-width:260px;width:70%;align-self:center;margin-top:4px}.mascotsWrap img{max-height:220px}.brandLogo{width:45px;height:45px}.decorFour{right:8%;top:8%}.decorFive{right:7%;bottom:31%}.singleQuestion{grid-template-columns:25px 1fr;gap:9px}.pieLayout{grid-template-columns:120px 1fr;gap:12px}.pieLegend>div{font-size:11px}.dashboard .bars>div{grid-template-columns:90px 1fr 48px;gap:7px}}
