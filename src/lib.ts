@@ -12,6 +12,7 @@ export type Feedback = {
   is_student: boolean;
   grade: string | null;
   class_name: string | null;
+  school_relation: string | null;
 };
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
