@@ -1,14 +1,26 @@
-# Termos de Participação — Papo Reto
+# Termos de Uso — Papo Reto
 
-**Documento-base para aprovação institucional antes da coleta.**
+**Projeto escolar vinculado à E.E. PEI Maria Helena Freire Miconi.**
 
-1. **Objetivo.** O formulário coleta opiniões voluntárias sobre o projeto escolar Papo Reto, iniciativa de produção de vídeos educativos por estudantes.
-2. **Participação.** O preenchimento é voluntário. As perguntas abertas são opcionais. A pessoa pode interromper antes de enviar.
-3. **Dados.** O formulário solicita nome e sobrenome, vínculo como estudante, série/turma quando aplicável e respostas às perguntas. Não inclua dados sensíveis ou informações privadas de terceiros.
-4. **Uso.** As respostas serão usadas para avaliar e melhorar o projeto e apoiar sua apresentação acadêmica. Não serão utilizadas para atribuir notas, avaliar individualmente estudantes ou publicidade.
-5. **Acesso e divulgação.** Respostas identificáveis ficam restritas à equipe autorizada. Resultados devem ser apresentados de forma agregada e com comentários anonimizados.
-6. **Menores de idade.** A participação de crianças e adolescentes depende da validação da escola, do melhor interesse e das autorizações/consentimentos legalmente aplicáveis. A confirmação no formulário não substitui autorizações de responsáveis quando necessárias.
-7. **Privacidade e direitos.** O controlador, contato institucional, hipótese legal e prazo de retenção devem constar no Aviso de Privacidade aprovado pela escola. Solicitações devem ser encaminhadas ao controlador.
-8. **Aceitação.** Ao marcar a confirmação, o participante declara ter lido o aviso e que está respondendo voluntariamente, sem que isso substitua requisitos legais ou institucionais adicionais.
+## 1. Objetivo
+Este site disponibiliza um formulário para conhecer a opinião dos participantes sobre o Papo Reto, projeto escolar que propõe a produção de vídeos educativos por estudantes para outros alunos.
 
-A escola deve completar a identificação do controlador e canal de contato, revisar os termos e aprovar a coleta antes da publicação. Este texto não é aconselhamento jurídico nem garantia de conformidade LGPD.
+## 2. Participação voluntária
+O preenchimento é voluntário e não há cobrança. O participante pode interromper o preenchimento antes do envio. As perguntas abertas são opcionais; as perguntas de avaliação e identificação são necessárias para concluir o formulário.
+
+## 3. Uso adequado
+Utilize o formulário apenas para compartilhar opiniões relacionadas ao projeto. Não envie dados sensíveis, informações privadas de terceiros, conteúdo ofensivo ou material ilegal. As respostas serão utilizadas para avaliar e melhorar a iniciativa e apoiar sua documentação escolar.
+
+## 4. Privacidade
+As respostas identificáveis ficam restritas à equipe autorizada. Resultados apresentados em atividades escolares devem ser divulgados de maneira responsável, preferencialmente agrupados e sem identificação dos participantes. Consulte o Aviso de Privacidade para entender o tratamento dos dados e os direitos dos titulares.
+
+## 5. Crianças e adolescentes
+A participação de crianças e adolescentes deve respeitar o melhor interesse, a LGPD e as orientações e autorizações institucionais aplicáveis. A escola deve validar previamente as condições de participação.
+
+## 6. Disponibilidade e alterações
+O site é disponibilizado para apoiar o projeto escolar e pode passar por ajustes, manutenção ou indisponibilidade temporária. Estes termos podem ser atualizados quando necessário.
+
+## 7. Dúvidas
+Dúvidas sobre o projeto, o formulário ou o uso das informações devem ser encaminhadas à equipe responsável por meio da E.E. PEI Maria Helena Freire Miconi.
+
+**Nota:** texto informativo geral, sujeito à revisão e aprovação institucional. Não substitui orientação jurídica.
