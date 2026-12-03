@@ -1,6 +1,6 @@
 # Termos de Uso — Papo Reto
 
-**Projeto escolar vinculado à E.E. PEI Maria Helena Freire Miconi.**
+**Projeto escolar vinculado à E.E. PEI Maria Helena Faria Lima e Cunha.**
 
 ## 1. Objetivo
 Este site disponibiliza um formulário para conhecer a opinião dos participantes sobre o Papo Reto, projeto escolar que propõe a produção de vídeos educativos por estudantes para outros alunos.
@@ -21,6 +21,6 @@ A participação de crianças e adolescentes deve respeitar o melhor interesse, 
 O site é disponibilizado para apoiar o projeto escolar e pode passar por ajustes, manutenção ou indisponibilidade temporária. Estes termos podem ser atualizados quando necessário.
 
 ## 7. Dúvidas
-Dúvidas sobre o projeto, o formulário ou o uso das informações devem ser encaminhadas à equipe responsável por meio da E.E. PEI Maria Helena Freire Miconi.
+Dúvidas sobre o projeto, o formulário ou o uso das informações devem ser encaminhadas à equipe responsável por meio da E.E. PEI Maria Helena Faria Lima e Cunha.
 
 **Nota:** texto informativo geral, sujeito à revisão e aprovação institucional. Não substitui orientação jurídica.
