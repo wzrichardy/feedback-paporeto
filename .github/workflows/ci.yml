@@ -13,7 +13,6 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm audit fix
       - run: npm audit --audit-level=high
       - run: node --check api/feedback.mjs && node --check api/admin/storage.mjs && node --check api/admin/delete-feedback.mjs && node --check api/admin/login.mjs && node --check api/admin/logout.mjs && node --check api/admin/session.mjs && node --check server/auth.mjs
       - run: npm run typecheck
