@@ -13,6 +13,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Report dependency advisories
+        run: npm audit --json > /tmp/npm-audit.json || true; node -e "const a=require('/tmp/npm-audit.json'); for (const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(name, v.severity, 'direct='+v.isDirect, 'fixAvailable='+JSON.stringify(v.fixAvailable), 'via='+v.via.map(x=>typeof x==='string'?x:x.title).join(' | '))"
       - run: node --check api/feedback.mjs && node --check api/admin/storage.mjs && node --check api/admin/delete-feedback.mjs && node --check api/admin/login.mjs && node --check api/admin/logout.mjs && node --check api/admin/session.mjs && node --check server/auth.mjs
       - run: npm run typecheck
       - run: npm run build
