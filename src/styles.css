@@ -61,3 +61,5 @@ body{font-family:'Outfit',sans-serif;color:#351953}
 .deleteRow{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #f0caca;border-radius:9px;background:#fff7f7;color:#b23b45}.deleteRow:hover{background:#ffecec;border-color:#df9da3}
 
 .adminLogo{width:48px;height:48px;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 7px 20px #6b2e9e18;flex-shrink:0}
+
+.adminLoginLogo{display:block;width:72px;height:72px;object-fit:contain;border-radius:16px;background:#fff;margin:0 auto 14px;box-shadow:0 7px 20px #6b2e9e18}
