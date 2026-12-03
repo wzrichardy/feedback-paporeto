@@ -5,8 +5,8 @@ import { Admin } from './Admin';
 
 const grades=['6º ano','7º ano','8º ano','9º ano','1ª série do Ensino Médio','2ª série do Ensino Médio','3ª série do Ensino Médio','Outra série'];
 const classes=['A','B','C','D','E','F','G','Outra'];
-type Data={overall:string;idea_rating:string;learning_rating:string;watch_interest:string;liked_text:string;improvement_text:string;full_name:string;is_student:boolean|null;grade:string;class_name:string;school_relation:string;consent:boolean};
-const blank:Data={overall:'',idea_rating:'',learning_rating:'',watch_interest:'',liked_text:'',improvement_text:'',full_name:'',is_student:null,grade:'',class_name:'',school_relation:'',consent:false};
+type Data={overall:string;idea_rating:string;learning_rating:string;watch_interest:string;liked_text:string;improvement_text:string;full_name:string;is_student:boolean|null;grade:string;class_name:string;consent:boolean};
+const blank:Data={overall:'',idea_rating:'',learning_rating:'',watch_interest:'',liked_text:'',improvement_text:'',full_name:'',is_student:null,grade:'',class_name:'',consent:false};
 const questions=[
  {key:'idea_rating' as const,title:'O que você acha da ideia de estudantes produzirem vídeos educativos para outros alunos?',options:['Excelente ideia','Boa ideia','Mais ou menos','Não gostei da ideia']},
  {key:'learning_rating' as const,title:'Você acha que o Papo Reto pode ajudar os alunos a aprender de uma forma mais dinâmica?',options:['Sim, com certeza','Sim, um pouco','Talvez','Não']},
