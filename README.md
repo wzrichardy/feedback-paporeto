@@ -5,7 +5,7 @@ Aplicação de feedback do projeto escolar Papo Reto. Frontend React/Vite, API s
 ## Fluxo do formulário
 1. Uma primeira etapa com as quatro perguntas objetivas: avaliação geral (Ótimo/Bom/Ruim/Péssimo) e as três perguntas sobre a proposta.
 2. Uma etapa com duas respostas abertas opcionais.
-3. Identificação: nome e sobrenome; pergunta se é estudante; se Sim, série e turma.
+3. Identificação: nome e sobrenome; pergunta se é estudante; se Sim, série e turma. Se Não, somente nome e sobrenome.
 4. Confirmação de leitura do aviso e participação voluntária; envio.
 
 ## Armazenamento e segurança
